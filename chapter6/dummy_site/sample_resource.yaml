@@ -1,0 +1,7 @@
+apiVersion: frank.prins/v1
+kind: DummySite
+metadata:
+  name: sample-resource
+  namespace: default
+spec:
+  website_url: https://en.wikipedia.org/wiki/Kubernetes
