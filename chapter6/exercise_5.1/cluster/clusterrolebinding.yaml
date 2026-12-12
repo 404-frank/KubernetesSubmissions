@@ -1,12 +1,12 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: countdown-rolebinding
+  name: dummysite-operator
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: countdown-controller-role
+  name: dummysite-operator
 subjects:
-- kind: ServiceAccount
-  name: countdown-controller-account
-  namespace: default
+  - kind: ServiceAccount
+    name: dummysite-operator
+    namespace: default

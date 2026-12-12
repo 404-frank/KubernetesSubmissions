@@ -1,0 +1,17 @@
+kind: ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: dummysite-operator
+rules:
+  # Watch and read the custom resources we manage.
+  - apiGroups: ["dummysite.frank.prins"]
+    resources: ["dummysites"]
+    verbs: ["get", "list", "watch"]
+  # Manage the child Deployments that fetch and serve each site.
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # Manage the child Services that expose each site.
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
