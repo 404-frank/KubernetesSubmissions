@@ -5,6 +5,8 @@
 - installed istio cli, a bit different on nixos
  added pkgs.istioctl to the configuration.nix followed by a build of Nix
 
+ - 
+
 
 ### created the cluster and added istio to the cluster with:
 ```
