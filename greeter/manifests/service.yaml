@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: exercises
+  name: greeter-svc
+spec:
+  selector:
+    app: greeter-app
+  ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: exercises
+  name: greeter-service-v1
+spec:
+  selector:
+    app: greeter-app
+    version: v1
+  ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: exercises
+  name: greeter-service-v2
+spec:
+  selector:
+    app: greeter-app
+    version: v2
+  ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 3000

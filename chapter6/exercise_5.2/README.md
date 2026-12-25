@@ -14,10 +14,10 @@
 k3d cluster create --agents 2 -p 8081:80@loadbalancer --port 8082:30080@agent:0 --k3s-arg '--disable=traefik@server:0'
 ```
 
-## Envoy gateway
+## Envoy gateway NOT
 ```
-kubectl apply --server-side -f https://github.com/envoyproxy/gateway/releases/latest/download/install.yaml
-kubectl -n envoy-gateway-system rollout status deployment/envoy-gateway --timeout=180s
+#kubectl apply --server-side -f https://github.com/envoyproxy/gateway/releases/latest/download/install.yaml
+#kubectl -n envoy-gateway-system rollout status deployment/envoy-gateway --timeout=180s
 ```
 
 ### Prometheus:
@@ -31,7 +31,7 @@ helm upgrade --install prom prometheus-community/prometheus \
   --values prometheus-values.yaml
 ```
 
-### k8smon en grafana
+### grafana
 ```
 helm upgrade --install grafana grafana/grafana \
   --namespace monitoring \

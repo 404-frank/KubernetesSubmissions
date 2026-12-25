@@ -6,6 +6,7 @@ import os
 HOST = ""  # Standard loopback interface address (localhost)
 PORT = 5000  # Port to listen on (non-privileged ports are > 1023)
 PINGS_URL = 'http://127.0.0.1:5100/pings'
+GREETING_URL = os.environ['GREETING_URL']
 
 class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
 
@@ -35,7 +36,8 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
             env_variabele = f"env variabele: message={os.environ['message']}"
             print(f"env_variabele: {env_variabele}")
             pingpong_counter = self.get_counter()
-            body = f"{file_content}<br />{env_variabele}<br />{globals.get_stamp()}<br />Ping / Pongs: {pingpong_counter}"
+            greeting_msg = self.get_greeting()
+            body = f"{file_content}<br />{env_variabele}<br />{globals.get_stamp()}<br />Ping / Pongs: {pingpong_counter}<br />{greeting_msg}"
             self.wfile.write(self.create_response(body))
         else:
             print(f"in error catch: path {self.path}")
@@ -62,6 +64,17 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
     def create_response(self, body :str) -> bytes:
         response = f"{body}"
         return response.encode()
+
+    def get_greeting(self):
+        try:
+            print(f"calling [{GREETING_URL}]")
+            req = requests.get(GREETING_URL)
+            decoded_req = req.content.decode("UTF-8")
+            print(f"result [{decoded_req}]")
+            return decoded_req
+        except requests.exceptions.RequestException:
+            return "ERROR"
+
 
 
 httpd = HTTPServer((HOST, PORT), SimpleHTTPRequestHandler)

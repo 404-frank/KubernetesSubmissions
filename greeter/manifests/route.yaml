@@ -1,0 +1,18 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  namespace: exercises
+  name: greeter-route
+spec:
+  parentRefs:
+    - group: ""
+      kind: Service
+      name: greeter-svc
+  rules:
+    - backendRefs:
+        - name: greeter-service-v1
+          port: 80
+          weight: 70
+        - name: greeter-service-v2
+          port: 80
+          weight: 30

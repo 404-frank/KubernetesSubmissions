@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: exercises
+  name: greeter-deployment-v1
+  labels:
+    app: greeter-app
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greeter-app
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: greeter-app
+        version: v1
+    spec:
+      containers:
+        - name: greeter
+          image: twodogwalker/greeter:0.2
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: VERSION
+              value: "version 1"
+          ports:
+            - containerPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: exercises
+  name: greeter-deployment-v2
+  labels:
+    app: greeter-app
+    version: v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greeter-app
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: greeter-app
+        version: v2
+    spec:
+      containers:
+        - name: greeter
+          image: twodogwalker/greeter:0.2
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: VERSION
+              value: "version 2"
+          ports:
+            - containerPort: 3000

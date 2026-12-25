@@ -4,7 +4,7 @@ metadata:
   namespace: exercises
   name: log-output-deployment
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: log-output-app
@@ -19,8 +19,11 @@ spec:
             name: log-output-configmap
       containers:
         - name: log-output-container
-          image: twodogwalker/log-output:0.40
+          image: twodogwalker/log-output:0.42
           imagePullPolicy: IfNotPresent
+          env:
+            - name: GREETING_URL
+              value: "http://greeter-svc/"
           envFrom:
             - configMapRef:
                 name: log-output-configmap
