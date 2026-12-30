@@ -57,3 +57,4 @@
 ### Chapter 6 exercises
 - [5.1](https://github.com/404-frank/KubernetesSubmissions/tree/5.1/chapter6/exercise_5.1)
 - [5.2](https://github.com/404-frank/KubernetesSubmissions/tree/5.2/chapter6/exercise_5.2)
+- [5.3](https://github.com/404-frank/KubernetesSubmissions/tree/5.3/chapter6/exercise_5.3)
