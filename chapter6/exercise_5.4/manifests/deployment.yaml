@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wikiapp
+  labels:
+    app: wikiapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wikiapp
+  template:
+    metadata:
+      labels:
+        app: wikiapp
+    spec:
+      containers:
+        - name: wikiapp
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: nginx-config
+          volumeMounts:
+            - name: www
+              mountPath: /usr/share/nginx/html
+      initContainers:
+        - name: wikiapp-init
+          image: curlimages/curl
+          # Setting restartPolicy: Always makes this a sidecar container.
+          # restartPolicy: Always
+          command: ['sh', '-c', 'curl -o /usr/share/nginx/html/index.html https://en.wikipedia.org/wiki/Kubernetes']
+          volumeMounts:
+            - name: www
+              mountPath: /usr/share/nginx/html
+        - name: wikiapp-sidecar
+          image: curlimages/curl
+          # Setting restartPolicy: Always makes this a sidecar container.
+          restartPolicy: Always
+          command: ['sh', '-c', 'while true; do sleep $(($RANDOM%(9)+5))m; curl -o /usr/share/nginx/html/index.html -L https://en.wikipedia.org/wiki/Special:Random; done;']
+          volumeMounts:
+            - name: www
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: www
+          emptyDir: {}
